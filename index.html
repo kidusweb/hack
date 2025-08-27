@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hacker02 - Header & Footer</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+background-color: #0d1117;
+color: #c9d1d9;
+line-height: 1.6;
+display: flex;
+flex-direction: column;
+min-height: 100vh;
+}
+/* Header Styles */
+.header {
+background-color: #161b22;
+padding: 1rem 2rem;
+box-shadow: 0 2px 15px rgb(32, 255, 2);
+position: sticky;
+top: 0;
+z-index: 100;
+border-bottom: 1px solid #3fff0577;
+}
+.container {
+max-width: 1200px;
+margin: 0 auto;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+k {
+color: rgb(32, 255, 2);
+}
+.logo {
+font-size: 1.8rem;
+font-weight: 700;
+color: rgb(155, 255, 25);
+text-decoration: none;
+display: flex;
+align-items: center;
+}
+.logo i {
+margin-right: 10px;
+}
+.nav-links {
+display: flex;
+list-style: none;
+}
+.nav-links li {
+margin-left: 2rem;
+}
+.nav-links a {
+color: #e9ecef;
+text-decoration: none;
+font-weight: 500;
+transition: color 0.3s ease;
+padding: 0.5rem 0;
+position: relative;
+font-size: 1.1rem;
+}
+.nav-links a:hover {
+color: #3fb950;
+}
+.nav-links a::after {
+content: '';
+position: absolute;
+width: 0;
+height: 2px;
+bottom: 0;
+left: 0;
+background-color: #3fb950;
+transition: width 0.3s ease;
+}
+.nav-links a:hover::after {
+width: 100%;
+}
+.auth-buttons {
+display: flex;
+gap: 1rem;
+}
+.btn {
+background-color: #238636;
+color: white;
+border: none;
+padding: 0.6rem 1.5rem;
+border-radius: 6px;
+cursor: pointer;
+font-weight: 500;
+transition: background-color 0.3s ease;
+font-size: 1rem;
+}
+.btn:hover {
+background-color: #2ea043;
+}
+.btn-outline {
+background-color: transparent;
+border: 1px solid #30363d;
+color: #c9d1d9;
+}
+.btn-outline:hover {
+background-color: rgba(35, 134, 54, 0.1);
+border-color: #3fb950;
+}
+.menu-toggle {
+display: none;
+flex-direction: column;
+cursor: pointer;
+}
+.menu-toggle span {
+width: 25px;
+height: 3px;
+background-color: white;
+margin: 2px 0;
+border-radius: 2px;
+transition: all 0.3s ease;
+}
+/* Content Styles */
+.content {
+max-width: 1200px;
+margin: 2rem auto;
+padding: 2rem;
+background-color: #161b22;
+border-radius: 12px;
+box-shadow: 0 4px 20px rgba(58, 250, 0, 0.863);
+border: 1px solid #30363d;
+flex: 1;
+}
+h1 {
+color: #00ff22ce;
+margin-bottom: 1.5rem;
+font-size: 2.5rem;
+text-align: center;
+}
+p {
+margin-bottom: 1.5rem;
+color: #8b949e;
+font-size: 1.1rem;
+line-height: 1.8;
+}
+.features {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 2rem;
+margin-top: 3rem;
+}
+.feature-card {
+background: linear-gradient(145deg, #161b22, #1a2028);
+border-radius: 10px;
+padding: 1.5rem;
+border: 1px solid #30363d;
+transition: transform 0.3s ease;
+}
+.feature-card:hover {
+transform: translateY(-5px);
+border-color: #3fb950;
+}
+.feature-card h3 {
+color: #3fb950;
+margin-bottom: 1rem;
+font-size: 1.5rem;
+}
+/* Footer Styles */
+.footer {
+background-color: #161b22;
+padding: 3rem 0 1rem;
+margin-top: 3rem;
+border-top: 1px solid #30363d;
+}
+.footer-container {
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 2rem;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 2rem;
+}
+.footer-section {
+margin-bottom: 2rem;
+}
+.footer-section h3 {
+color: #3fb450;
+margin-bottom: 1.5rem;
+font-size: 1.4rem;
+position: relative;
+padding-bottom: 0.5rem;
+}
+.footer-section h3::after {
+content: '';
+position: absolute;
+left: 0;
+bottom: 0;
+width: 50px;
+height: 2px;
+background-color: #3fb950;
+}
+.footer-links {
+list-style: none;
+}
+.footer-links li {
+margin-bottom: 0.8rem;
+}
+.footer-links a {
+color: #8b949e;
+text-decoration: none;
+transition: color 0.3s ease;
+display: flex;
+align-items: center;
+}
+.footer-links a:hover {
+color: #3fb950;
+}
+.footer-links i {
+margin-right: 10px;
+font-size: 1.2rem;
+}
+.footer-social {
+display: flex;
+gap: 1rem;
+margin-top: 1.5rem;
+}
+.social-icon {
+width: 40px;
+height: 40px;
+border-radius: 50%;
+background-color: #0d1117;
+display: flex;
+align-items: center;
+justify-content: center;
+color: #8b949e;
+text-decoration: none;
+transition: all 0.3s ease;
+border: 1px solid #30363d;
+}
+.social-icon:hover {
+color: #3fb950;
+border-color: #3fb950;
+transform: translateY(-3px);
+}
+.footer-bottom {
+max-width: 1200px;
+margin: 0 auto;
+padding: 1.5rem 2rem 0;
+text-align: center;
+border-top: 1px solid #30363d;
+margin-top: 2rem;
+color: #8b949e;
+font-size: 0.9rem;
+}
+/* Responsive Styles */
+@media (max-width: 768px) {
+.nav-links {
+display: none;
+flex-direction: column;
+width: 100%;
+position: absolute;
+top: 100%;
+left: 0;
+background-color: #161b22;
+padding: 1rem 2rem;
+border-top: 1px solid #30363d;
+}
+.nav-links.active {
+display: flex;
+}
+.nav-links li {
+margin: 1rem 0;
+}
+.menu-toggle {
+display: flex;
+}
+.auth-buttons {
+display: none;
+}
+.footer-container {
+grid-template-columns: 1fr;
+}
+}
+</style>
+</head>
+<body>
+<header class="header">
+<div class="container">
+<a href="#" class="logo">
+<i class="fas fa-lock"></i>
+Hacker<k>02</k>
+</a>
+<ul class="nav-links">
+<li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+<li><a href="#c"><i class="fas fa-info-circle"></i> About</a></li>
+<li><a href="#i"><i class="fas fa-concierge-bell"></i> Services</a></li>
+<li><a href="login.php"><i class="fas fa-newspaper"></i> Try CTF</a></li>
+<li><a href="#i"><i class="fas fa-address-book"></i> Contact</a></li>
+</ul>
+<div class="auth-buttons">
+<a href="login.php"><button class="btn">Sign In</button></a>
+<a href="register.php"><button class="btn">Sign Up</button></a>
+</div>
+<div class="menu-toggle">
+<span></span>
+<span></span>
+<span></span>
+</div>
+</div>
+</header>
+<div class="content" id="c">
+<h1>Welcome to Hacker02</h1>
+<p>We designed and developed a Capture The Flag (CTF) game website for cybersecurity learners. The platform provides interactive challenges ranging from beginner to intermediate levels, helping users practice web security, cryptography, reverse engineering, and exploitation techniques in a safe environment.
+
+🎯 Key Features
+
+User Authentication — Secure login and registration system.
+
+Challenge Categories — Web, Crypto, Reverse Engineering, binary.
+
+Flag Submission System — Real-time validation of flags.
+
+Scoreboard — Tracks users’ progress and ranks them.
+
+Admin Panel — Manage challenges, hints, and players.
+
+🛠️ Tech Stack
+
+Frontend: HTML, CSS, JavaScript
+
+Backend: PHP
+
+Database: MySQL
+
+Security: Input validation, session handling, hashed passwords</p>
+<div class="features">
+<div class="feature-card">
+<h3><i class="fas fa-shield-alt"></i> Kebron Molla</h3>
+<p>I am a Website Developer, Software Engineer, and Cybersecurity Specialist with strong experience in designing secure, scalable, and user-friendly applications. My passion lies in building modern web platforms, developing efficient software solutions, and ensuring robust security in every project I work on.
+
+<img src="IMG_20250714_181813_892.jpg" alt="Kebron" style="width: 250px; height: auto;">
+
+💡 What I Do
+
+Website Development → Responsive, modern websites using HTML, CSS, JavaScript, and PHP.
+
+Software Engineering → Scalable applications in Java, Python, and C++.
+
+Cybersecurity → Penetration testing, vulnerability assessment, CTF challenge creation, and ethical hacking.
+
+🛠️ Skills
+
+Frontend: HTML, CSS, JavaScript, React.js, Typescript, jquery, Bootstrap
+
+Backend: PHP, Node.js, Python, C++, C, Go
+
+Databases: MySQL, MongoDB
+
+Cybersecurity: Penetration Testing, Secure Coding, Networking, CTFs
+
+Tools: Git, Linux, Kali Linux, Docker
+
+🚀 Projects
+
+CTF Platform — A beginner-friendly Capture The Flag platform for learning cybersecurity.
+
+Secure Authentication System — PHP/MySQL-based login system with encryption and session management.
+
+Portfolio Website — A modern personal website showcasing my work and expertise.
+
+E-Commerce Web App — Secure online store with payment gateway integration.
+
+📬 Contact
+
+Email: kebronmolla7@gmail.com
+
+GitHub: https://github.com/kabi-jr
+
+Location: Ethiopia</p>
+</div>
+<div class="feature-card">
+<h3><i class="fas fa-user-secret"></i> Kidus Assefa</h3>
+<p>I am a Website Developer, Software Engineer, and Cybersecurity Specialist with strong experience in designing secure, scalable, and user-friendly applications. My passion lies in building modern web platforms, developing efficient software solutions, and ensuring robust security in every project I work on.
+
+<img src="image.png" alt="Kidus" style="width: 250px; height: auto;">
+
+💡 What I Do
+
+Website Development → Responsive, modern websites using HTML, CSS, JavaScript, and PHP.
+
+Cybersecurity → Penetration testing, vulnerability assessment, CTF challenge creation, and ethical hacking.
+
+🛠️ Skills
+
+Frontend: HTML, CSS, JavaScript
+
+Backend: PHP
+
+Databases: MySQL, MongoDB
+
+Cybersecurity: Penetration Testing, Secure Coding, Networking, CTFs
+
+Tools: Git, Linux, Kali Linux, Docker
+
+🚀 Projects
+
+CTF Platform — A beginner-friendly Capture The Flag platform for learning cybersecurity.
+
+Secure Authentication System — PHP/MySQL-based login system with encryption and session management.
+
+Portfolio Website — A modern personal website showcasing my work and expertise.
+
+E-Commerce Web App — Secure online store with payment gateway integration.
+
+📬 Contact
+
+Email: kidusassefa402@gmail.com
+
+GitHub: https://github.com/kidusweb
+
+Location: Ethiopia</p>
+</div>
+</div>
+</div>
+
+<footer class="footer" id="i">
+<div class="footer-container">
+<div class="footer-section">
+<h3>Hacker02</h3>
+<p>Advanced cybersecurity solutions for individuals and businesses. Protecting your digital world since 2023.</p>
+<div class="footer-social">
+<a href="https://www.linkedin.com/in/kidus-assefa-553b0737b?miniProfileUrn=urn%3Ali%3Afs_miniProfile%3AACoAAF31Zk8BR-zX6NsfPszcH0db7bnEukrSpqI&lipi=urn%3Ali%3Apage%3Ad_flagship3_search_srp_all%3BzTEsEnOrQWiu1dvm2%2BwVIw%3D%3D" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+<a href="https://github.com/kabi-jr" class="social-icon"><i class="fab fa-github"></i></a>
+</div>
+</div>
+<div class="footer-section">
+<h3>Quick Links</h3>
+<ul class="footer-links">
+<li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+<li><a href="#"><i class="fas fa-info-circle"></i> About Us</a></li>
+<li><a href="#"><i class="fas fa-concierge-bell"></i> Services</a></li>
+<li><a href="#"><i class="fas fa-newspaper"></i> CTF</a></li>
+<li><a href="#"><i class="fas fa-address-book"></i> Contact</a></li>
+</ul>
+</div>
+<div class="footer-section">
+<h3>Services</h3>
+<ul class="footer-links">
+<li><a href="#"><i class="fas fa-shield-alt"></i> Web exploits</a></li>
+<li><a href="#"><i class="fas fa-lock"></i> cryptography</a></li>
+<li><a href="#"><i class="fas fa-search"></i> reverse enginne</a></li>
+<li><a href="#"><i class="fas fa-user-secret"></i> binary</a></li>
+<li><a href="#"><i class="fas fa-tools"></i> forensic</a></li>
+<li><a href="#"><i class="fas fa-tools"></i> general</a></li>
+</ul>
+</div>
+<div class="footer-section">
+<h3>Contact Us</h3>
+<ul class="footer-links">
+<li><a href="#"><i class="fas fa-phone"></i> +251 911717121</a></li>
+<li><a href="#"><i class="fas fa-envelope"></i> hacker02kike.com</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2025 Hacker02. All rights reserved. | Designed with Kebron and Kidus </i> for play a Professional CTF game</p>
+</div>
+</footer>
+
+<script>
+document.querySelector('.menu-toggle').addEventListener('click', function() {
+document.querySelector('.nav-links').classList.toggle('active');
+});
+</script>
+</body>
+</html>
